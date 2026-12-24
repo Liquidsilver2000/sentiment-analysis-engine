@@ -255,7 +255,7 @@ hr { border-color:var(--line); }
         st.multiselect("Explorer topics", TOPICS, key="topics")
         st.selectbox("Explorer filter", EXPLORER_VIEWS, key="explorer_view")
         st.text_input("Text contains · optional", key="search")
-        st.button("Reset to default scenario", on_click=reset_defaults, use_container_width=True)
+        st.button("Reset to default scenario", on_click=reset_defaults, width="stretch")
         st.markdown("---")
         st.caption(
             "Coverage: accepted predictions ÷ all predictions. Review means abstention, not neutral. Accepted-only macro F1 excludes review rows; pre-routing macro F1 includes all raw class predictions."
@@ -300,7 +300,7 @@ hr { border-color:var(--line); }
             data=settings_to_json(settings),
             file_name="sentiment_analysis_settings.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
 
     st.markdown("""<style>
@@ -365,7 +365,7 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
         st.warning(
             "No reviews match the current topic, filter and text search. Broaden the explorer controls to restore the linked views and CSV export."
         )
-        st.dataframe(quality_report(reviews), use_container_width=True, hide_index=True)
+        st.dataframe(quality_report(reviews), width="stretch", hide_index=True)
         return
 
     visible_errors = visible[~visible["model_correct"]]
@@ -387,7 +387,7 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
     chart_left, chart_right = st.columns(2, gap="large")
     chart_left.plotly_chart(
         topic_sentiment_figure(topic_sentiment_counts(visible), selected["topic"]),
-        use_container_width=True,
+        width="stretch",
         config={"displaylogo": False},
     )
     chart_right.plotly_chart(
@@ -396,15 +396,15 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
             selected_true=selected["true_label"],
             selected_predicted=selected["predicted_label"],
         ),
-        use_container_width=True,
+        width="stretch",
         config={"displaylogo": False},
     )
     with st.expander("Topic trends and confusion · table alternative"):
         table_left, table_right = st.columns(2)
         table_left.dataframe(
-            topic_sentiment_counts(visible), use_container_width=True, hide_index=True
+            topic_sentiment_counts(visible), width="stretch", hide_index=True
         )
-        table_right.dataframe(confusion, use_container_width=True)
+        table_right.dataframe(confusion, width="stretch")
 
     st.markdown("### Review explorer")
     explorer_column, detail_column = st.columns([1.55, 1], gap="large")
@@ -425,7 +425,7 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
                     "model_correct",
                 ]
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={
                 "confidence": st.column_config.ProgressColumn(
@@ -455,7 +455,7 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
         st.markdown("**Influential terms for the predicted class**")
         st.dataframe(
             review_influential_terms(model, selected["text"], selected["predicted_label"]),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={"contribution": st.column_config.NumberColumn(format="%.4f")},
         )
@@ -477,12 +477,12 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
             "Each class has 20 phrase families. Reviews vary topic, sentiment phrase, punctuation and prefix; 6% receive deterministic typographical noise. Negation includes ‘not bad,’ ‘not good,’ ‘no problems’ and neutral ‘not rating yet.’ Mixed clauses include contrast and final-clause sentiment. No metadata is missing."
         )
         input_left, input_right = st.columns([1.4, 1])
-        input_left.dataframe(reviews.head(15), use_container_width=True, hide_index=True)
-        input_right.dataframe(quality_report(reviews), use_container_width=True, hide_index=True)
+        input_left.dataframe(reviews.head(15), width="stretch", hide_index=True)
+        input_right.dataframe(quality_report(reviews), width="stretch", hide_index=True)
         st.markdown("**Actual split × true-label distribution**")
-        st.dataframe(distribution_report(reviews), use_container_width=True, hide_index=True)
+        st.dataframe(distribution_report(reviews), width="stretch", hide_index=True)
         st.markdown("**Actual topic distribution**")
-        st.dataframe(topic_distribution(reviews), use_container_width=True, hide_index=True)
+        st.dataframe(topic_distribution(reviews), width="stretch", hide_index=True)
 
     with tabs[1]:
         st.markdown("### Preparation · no template or phrase-family leakage")
@@ -496,7 +496,7 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
             .reset_index()
         )
         prep_left, prep_right = st.columns(2)
-        prep_left.dataframe(family_table, use_container_width=True, hide_index=True)
+        prep_left.dataframe(family_table, width="stretch", hide_index=True)
         prep_right.markdown(
             f"**Train reviews:** {len(parts['train']):,}  \n"
             f"**Validation reviews:** {len(parts['validation']):,}  \n"
@@ -508,7 +508,7 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
         st.markdown("**Unseen test-family examples**")
         st.dataframe(
             test[["review_id", "phrase_family", "text", "true_label"]].head(15),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -519,13 +519,13 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
         )
         analysis_left, analysis_right = st.columns([1, 1.3])
         analysis_left.markdown("**Actual validation candidate scores**")
-        analysis_left.dataframe(model.validation_scores, use_container_width=True, hide_index=True)
+        analysis_left.dataframe(model.validation_scores, width="stretch", hide_index=True)
         analysis_left.markdown(
             f"Selected **C = {model.selected_c}**. The lexicon baseline uses the same test labels and explicit negation/final-clause rules."
         )
         analysis_right.markdown("**Global class coefficients · strongest positive terms**")
         analysis_right.dataframe(
-            global_influential_terms(model), use_container_width=True, hide_index=True
+            global_influential_terms(model), width="stretch", hide_index=True
         )
         st.markdown("**Selected-review contribution calculation**")
         st.caption(
@@ -533,19 +533,19 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
         )
         st.dataframe(
             review_influential_terms(model, selected["text"], selected["predicted_label"]),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
     with tabs[3]:
         st.markdown("### Evaluation · classification quality and routing reconciliation")
         metric_table = pd.DataFrame([model_metrics.to_dict(), baseline_metrics.to_dict()])
-        st.dataframe(metric_table, use_container_width=True, hide_index=True)
+        st.dataframe(metric_table, width="stretch", hide_index=True)
         st.markdown(
             f"At threshold A, **{route_a.accepted} accepted + {route_a.review} review = {route_a.total_predictions} predictions**. At B, **{route_b.accepted} + {route_b.review} = {route_b.total_predictions}**. Neutral accepted predictions number **{route_a.neutral_accepted}** at A; **{route_a.neutral_routed_to_review}** raw-neutral predictions instead abstain. Those categories remain distinct throughout the explorer."
         )
         st.markdown("**Pre-routing confusion counts · complete test set**")
-        st.dataframe(confusion, use_container_width=True)
+        st.dataframe(confusion, width="stretch")
         st.download_button(
             "Download filtered reviews · CSV",
             data=results_to_csv(visible),
@@ -574,8 +574,8 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
                 + "; ".join(changed["Setting"].tolist())
                 + ". All other default settings remain unchanged."
             )
-        st.dataframe(changes, use_container_width=True, hide_index=True)
-        st.plotly_chart(routing_figure(routing_comparison), use_container_width=True)
+        st.dataframe(changes, width="stretch", hide_index=True)
+        st.plotly_chart(routing_figure(routing_comparison), width="stretch")
         st.dataframe(
             routing_comparison[
                 [
@@ -591,7 +591,7 @@ terms, lexicon decision and routing status. Neutral is a class; review is an abs
                     "neutral_routed_to_review",
                 ]
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         st.markdown("#### What changed and what did not")
