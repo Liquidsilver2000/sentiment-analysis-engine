@@ -8,6 +8,10 @@ This standalone Streamlit project generates fictional feedback with negation, mi
 
 ![Populated sentiment analysis dashboard](assets/screenshots/dashboard.png)
 
+
+![Analytical workflow](assets/screenshots/02_analytical_workflow.png)
+
+*Analytical workflow: representative analytical results from the application.*
 ## Guided experiment
 
 1. Keep the default seed **42** and **1,200 reviews / 60 phrase families** corpus.
